@@ -1,0 +1,53 @@
+MODEL=deepseek:deepseek-flash
+=== PART 1 · BasicChatExample (incremental text) ===
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+REPLY=一句话：RuntimeContext 是 AgentScope 在单次运行期间传递的“运行时上下文”对象，用来向 Agent、工具和中间件统一提供共享的执行环境信息（如会话/用户标识、工作目录与沙箱、配置与资源句柄），避免各组件层层传参。
+
+（注：不同版本的类名与字段可能略有差异，如果你指的是某个具体版本的 `RuntimeContext`，把签名或用法贴出来我可以确认细节。）
+TEXT_DELTA_CHUNKS=95
+
+=== PART 2 · AgentEventStreamExample (full events + tool call) ===
+User: What is the weather like in Beijing and Shanghai?
+[AGENT_START]        agent=WeatherAgent  replyId=2b2f5d6e45a643b39a4d3c51a71ac3f5
+[MODEL_CALL_START]   replyId=91c2528faec74aa2a487bce26072cd6d
+[TOOL_CALL_START]    tool=get_weather  callId=call_00_ET_ZON6vJNy3y40a6wPQRI44671
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_END]      callId=call_00_ET_ZON6vJNy3y40a6wPQRI44671
+[TOOL_CALL_START]    tool=get_weather  callId=call_01_ET_Tp8esXNEXnVOpuQ8QOVP4549
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_DELTA         ] (skipped)
+[TOOL_CALL_END]      callId=call_01_ET_Tp8esXNEXnVOpuQ8QOVP4549
+
+[MODEL_CALL_END]     inputTokens=318  outputTokens=69
+[TOOL_RESULT_START       ] (skipped)
+[TOOL_RESULT_START       ] (skipped)
+[TOOL_RESULT_TEXT_DELTA  ] (skipped)
+[TOOL_RESULT_TEXT_DELTA  ] (skipped)
+[TOOL_RESULT_END]    callId=call_01_ET_Tp8esXNEXnVOpuQ8QOVP4549  state=SUCCESS
+[TOOL_RESULT_END]    callId=call_00_ET_ZON6vJNy3y40a6wPQRI44671  state=SUCCESS
+[MODEL_CALL_START]   replyId=cb804e4f94e1404f8c825cc3b88c0b86
+[TEXT_BLOCK_START        ] (skipped)
+Here's the current weather:
+
+- **Beijing:** 28°C, partly cloudy
+- **Shanghai:** 32°C, humid and sunny
+
+Shanghai is warmer and more humid, while Beijing is a bit cooler with partial cloud cover.[TEXT_BLOCK_END          ] (skipped)
+
+[MODEL_CALL_END]     inputTokens=429  outputTokens=52
+[AGENT_RESULT            ] (skipped)
+[AGENT_END]          replyId=2b2f5d6e45a643b39a4d3c51a71ac3f5

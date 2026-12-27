@@ -1,0 +1,28 @@
+{
+  "registry_probe" : {
+    "deepseek:deepseek-flash" : true,
+    "openai:gpt-4o" : true,
+    "dashscope:qwen-plus" : false,
+    "anthropic:claude-sonnet-4-5" : false,
+    "ollama:llama3" : false
+  },
+  "resolved_model_name" : "deepseek-flash",
+  "shared_builder_identity" : 1936502650,
+  "calls" : [ {
+    "request" : 1,
+    "agent_identity" : 1394356510,
+    "question" : "用一句话说明什么是 ModelRegistry",
+    "answer" : "ModelRegistry（模型注册中心）是一个集中管理机器学习模型的组件，用于登记模型的版本、来源血缘和生命周期状态（如开发、测试、生产），并支持模型的检索、审批与部署。"
+  }, {
+    "request" : 2,
+    "agent_identity" : 519303080,
+    "question" : "用一句话说明什么是 RuntimeContext",
+    "answer" : "RuntimeContext（如 Flink 中的运行时上下文）是框架在任务执行时提供给用户函数的接口对象，用于获取并行度、任务名称、累加器、广播变量、状态等运行时信息与资源。"
+  } ],
+  "failover_count" : 1,
+  "failover_events" : [ "deepseek-flash -> AuthenticationException" ],
+  "failover_reply" : "成功",
+  "failover_input_tokens" : 47,
+  "failover_output_tokens" : 2,
+  "failover_event_types" : [ "AGENT_START", "MODEL_CALL_START", "TEXT_BLOCK_START", "TEXT_BLOCK_DELTA", "TEXT_BLOCK_END", "MODEL_CALL_END", "AGENT_RESULT", "AGENT_END" ]
+}

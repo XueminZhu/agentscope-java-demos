@@ -1,0 +1,60 @@
+=== PART A · ModelRegistry 字符串解析探测 ===
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+canResolve(deepseek:deepseek-flash         ) = true
+canResolve(openai:gpt-4o                   ) = true
+canResolve(dashscope:qwen-plus             ) = false
+canResolve(anthropic:claude-sonnet-4-5     ) = false
+canResolve(ollama:llama3                   ) = false
+resolved_model_name=deepseek-flash
+
+=== PART B · 共享 Builder + 每请求 build()/close() ===
+shared_builder_identity=1936502650
+[request 1] agent_identity=1394356510
+[request 1] Q=用一句话说明什么是 ModelRegistry
+[request 1] A=ModelRegistry（模型注册中心）是一个集中管理机器学习模型的组件，用于登记模型的版本、来源血缘和生命周期状态（如开发、测试、生产），并支持模型的检索、审批与部署。
+[request 2] agent_identity=519303080
+[request 2] Q=用一句话说明什么是 RuntimeContext
+[request 2] A=RuntimeContext（如 Flink 中的运行时上下文）是框架在任务执行时提供给用户函数的接口对象，用于获取并行度、任务名称、累加器、广播变量、状态等运行时信息与资源。
+shared_builder_identity_after=1936502650
+
+=== PART C · 主模型故障 → 备用模型接管（FailoverListener 观测） ===
+[AGENT_START] FailoverDemo
+[MODEL_CALL_START]
+[FAILOVER] deepseek-flash -> AuthenticationException : HTTP transport error during streaming: HTTP request failed with status 401 | Response body: {"error":{"message":"Authent
+[MODEL_CALL_END] inputTokens=47 outputTokens=2
+[AGENT_END]
+FAILOVER_COUNT=1
+FALLBACK_REPLY=成功
+TOKENS=47/2
+
+=== TRACE_JSON ===
+{
+  "registry_probe" : {
+    "deepseek:deepseek-flash" : true,
+    "openai:gpt-4o" : true,
+    "dashscope:qwen-plus" : false,
+    "anthropic:claude-sonnet-4-5" : false,
+    "ollama:llama3" : false
+  },
+  "resolved_model_name" : "deepseek-flash",
+  "shared_builder_identity" : 1936502650,
+  "calls" : [ {
+    "request" : 1,
+    "agent_identity" : 1394356510,
+    "question" : "用一句话说明什么是 ModelRegistry",
+    "answer" : "ModelRegistry（模型注册中心）是一个集中管理机器学习模型的组件，用于登记模型的版本、来源血缘和生命周期状态（如开发、测试、生产），并支持模型的检索、审批与部署。"
+  }, {
+    "request" : 2,
+    "agent_identity" : 519303080,
+    "question" : "用一句话说明什么是 RuntimeContext",
+    "answer" : "RuntimeContext（如 Flink 中的运行时上下文）是框架在任务执行时提供给用户函数的接口对象，用于获取并行度、任务名称、累加器、广播变量、状态等运行时信息与资源。"
+  } ],
+  "failover_count" : 1,
+  "failover_events" : [ "deepseek-flash -> AuthenticationException" ],
+  "failover_reply" : "成功",
+  "failover_input_tokens" : 47,
+  "failover_output_tokens" : 2,
+  "failover_event_types" : [ "AGENT_START", "MODEL_CALL_START", "TEXT_BLOCK_START", "TEXT_BLOCK_DELTA", "TEXT_BLOCK_END", "MODEL_CALL_END", "AGENT_RESULT", "AGENT_END" ]
+}
