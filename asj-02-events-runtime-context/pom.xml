@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.minshu.asj</groupId>
+        <artifactId>asj-java-demos</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>asj-02-events-runtime-context</artifactId>
+    <name>asj-02-events-runtime-context</name>
+    <description>第 02 篇：32 类事件分发与 RuntimeContext 透传、多用户隔离</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.minshu.asj</groupId>
+            <artifactId>asj-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.agentscope</groupId>
+            <artifactId>agentscope-extensions-model-openai</artifactId>
+        </dependency>
+    </dependencies>
+</project>

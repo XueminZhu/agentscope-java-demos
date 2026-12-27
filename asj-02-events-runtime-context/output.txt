@@ -1,0 +1,79 @@
+=== PART A · AgentEventType 清点 ===
+EVENT_TYPE_COUNT=32
+EVENT_TYPES=AGENT_START,AGENT_END,AGENT_RESULT,MODEL_CALL_START,MODEL_CALL_END,TEXT_BLOCK_START,TEXT_BLOCK_DELTA,TEXT_BLOCK_END,THINKING_BLOCK_START,THINKING_BLOCK_DELTA,THINKING_BLOCK_END,DATA_BLOCK_START,DATA_BLOCK_DELTA,DATA_BLOCK_END,TOOL_CALL_START,TOOL_CALL_DELTA,TOOL_CALL_END,TOOL_RESULT_START,TOOL_PROGRESS,TOOL_RESULT_TEXT_DELTA,TOOL_RESULT_DATA_DELTA,TOOL_RESULT_END,EXCEED_MAX_ITERS,REQUIRE_USER_CONFIRM,REQUIRE_EXTERNAL_EXECUTION,USER_CONFIRM_RESULT,EXTERNAL_EXECUTION_RESULT,REQUEST_STOP,SUBAGENT_EXPOSED,HINT_BLOCK,ALL_TOOLS_DENIED,CUSTOM
+
+=== PART B · 流式事件序列（前端视角） ===
+EVENTS_TOTAL=73 DISTINCT_TYPES=17
+EVENT_SEQUENCE=AGENT_START -> MODEL_CALL_START -> THINKING_BLOCK_START -> THINKING_BLOCK_DELTA x26 -> THINKING_BLOCK_END -> TOOL_CALL_START -> TOOL_CALL_DELTA x11 -> TOOL_CALL_END -> MODEL_CALL_END -> TOOL_RESULT_START -> TOOL_RESULT_TEXT_DELTA -> TOOL_RESULT_END -> MODEL_CALL_START -> TEXT_BLOCK_START -> TEXT_BLOCK_DELTA x20 -> TEXT_BLOCK_END -> MODEL_CALL_END -> AGENT_RESULT -> AGENT_END
+TEXT_DELTAS=20 FIRST_DELTA_AT=50 AGENT_END_AT=73
+TOOL_CALLS=[check_stock] TOOL_RESULTS=[check_stock:SUCCESS]
+REPLY=SKU-1024 目前可用库存为 37 件，存放在上海一号仓。
+STREAM_MIDDLEWARE_EVENTS=70
+MIDDLEWARE_NOT_OBSERVED=[AGENT_START, AGENT_RESULT, AGENT_END]
+
+=== PART C · RuntimeContext 透传：中间件与工具读到同一份身份 ===
+CTX_ID_CALLER=831654622
+CTX_ID_MIDDLEWARE=[453244826, 453244826]
+CTX_ID_TOOL=453244826
+MIDDLEWARE_MODEL_CALLS=[userId=alice,tenant=acme, userId=alice,tenant=acme]
+WHOAMI_REPLY="userId=alice,tenant=acme,sessionId=sess-02-call"
+
+=== PART D · 同一 Agent 实例、两个 userId 交替提问 ===
+[alice turn1] 收到
+[bob   turn1] 不知道
+[alice turn2] A-1024
+[bob   turn2] 不知道
+ALICE_CONTEXT_MESSAGES=4 BOB_CONTEXT_MESSAGES=4
+BOB_LEAKED=false ALICE_RECALLED=true
+
+=== TRACE_JSON ===
+{
+  "event_type_count" : 32,
+  "event_types" : [ "AGENT_START", "AGENT_END", "AGENT_RESULT", "MODEL_CALL_START", "MODEL_CALL_END", "TEXT_BLOCK_START", "TEXT_BLOCK_DELTA", "TEXT_BLOCK_END", "THINKING_BLOCK_START", "THINKING_BLOCK_DELTA", "THINKING_BLOCK_END", "DATA_BLOCK_START", "DATA_BLOCK_DELTA", "DATA_BLOCK_END", "TOOL_CALL_START", "TOOL_CALL_DELTA", "TOOL_CALL_END", "TOOL_RESULT_START", "TOOL_PROGRESS", "TOOL_RESULT_TEXT_DELTA", "TOOL_RESULT_DATA_DELTA", "TOOL_RESULT_END", "EXCEED_MAX_ITERS", "REQUIRE_USER_CONFIRM", "REQUIRE_EXTERNAL_EXECUTION", "USER_CONFIRM_RESULT", "EXTERNAL_EXECUTION_RESULT", "REQUEST_STOP", "SUBAGENT_EXPOSED", "HINT_BLOCK", "ALL_TOOLS_DENIED", "CUSTOM" ],
+  "stream_events_total" : 73,
+  "stream_distinct_types" : 17,
+  "stream_counts" : {
+    "AGENT_START" : 1,
+    "MODEL_CALL_START" : 2,
+    "THINKING_BLOCK_START" : 1,
+    "THINKING_BLOCK_DELTA" : 26,
+    "THINKING_BLOCK_END" : 1,
+    "TOOL_CALL_START" : 1,
+    "TOOL_CALL_DELTA" : 11,
+    "TOOL_CALL_END" : 1,
+    "MODEL_CALL_END" : 2,
+    "TOOL_RESULT_START" : 1,
+    "TOOL_RESULT_TEXT_DELTA" : 1,
+    "TOOL_RESULT_END" : 1,
+    "TEXT_BLOCK_START" : 1,
+    "TEXT_BLOCK_DELTA" : 20,
+    "TEXT_BLOCK_END" : 1,
+    "AGENT_RESULT" : 1,
+    "AGENT_END" : 1
+  },
+  "stream_sequence" : [ "AGENT_START", "MODEL_CALL_START", "THINKING_BLOCK_START", "THINKING_BLOCK_DELTA x26", "THINKING_BLOCK_END", "TOOL_CALL_START", "TOOL_CALL_DELTA x11", "TOOL_CALL_END", "MODEL_CALL_END", "TOOL_RESULT_START", "TOOL_RESULT_TEXT_DELTA", "TOOL_RESULT_END", "MODEL_CALL_START", "TEXT_BLOCK_START", "TEXT_BLOCK_DELTA x20", "TEXT_BLOCK_END", "MODEL_CALL_END", "AGENT_RESULT", "AGENT_END" ],
+  "stream_text_deltas" : 20,
+  "stream_first_delta_at" : 50,
+  "stream_agent_end_at" : 73,
+  "stream_tool_calls" : [ "check_stock" ],
+  "stream_tool_results" : [ "check_stock:SUCCESS" ],
+  "stream_reply" : "SKU-1024 目前可用库存为 37 件，存放在上海一号仓。",
+  "stream_middleware_events" : 70,
+  "stream_middleware_not_observed" : [ "AGENT_START", "AGENT_RESULT", "AGENT_END" ],
+  "ctx_identity_caller" : 831654622,
+  "ctx_identity_middleware" : [ 453244826, 453244826 ],
+  "ctx_identity_tool" : 453244826,
+  "ctx_same_instance" : false,
+  "middleware_model_call_ctx" : [ "userId=alice,tenant=acme", "userId=alice,tenant=acme" ],
+  "whoami_reply" : "\"userId=alice,tenant=acme,sessionId=sess-02-call\"",
+  "isolation" : {
+    "alice_turn1" : "收到",
+    "bob_turn1" : "不知道",
+    "alice_turn2" : "A-1024",
+    "bob_turn2" : "不知道",
+    "alice_context_messages" : 4,
+    "bob_context_messages" : 4,
+    "bob_leaked" : false,
+    "alice_recalled" : true
+  }
+}

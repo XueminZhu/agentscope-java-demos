@@ -15,6 +15,7 @@
         <module>asj-common</module>
         <module>asj-00-global-map</module>
         <module>asj-01-builder-model</module>
+        <module>asj-02-events-runtime-context</module>
     </modules>
 
     <properties>

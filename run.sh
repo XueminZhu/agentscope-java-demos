@@ -8,7 +8,7 @@ set -euo pipefail
 
 MODULE="${1:-}"
 if [[ -z "$MODULE" ]]; then
-  echo "用法: $0 <asj-00-global-map|asj-01-builder-model>" >&2
+  echo "用法: $0 <asj-00-global-map|asj-01-builder-model|asj-02-events-runtime-context>" >&2
   exit 2
 fi
 
@@ -18,6 +18,7 @@ MODULE_DIR="$ROOT/$MODULE"
 case "$MODULE" in
   asj-00-global-map)    MAIN_CLASS=com.minshu.asj.asj00.Asj00RealRun ;;
   asj-01-builder-model) MAIN_CLASS=com.minshu.asj.asj01.Asj01RealRun ;;
+  asj-02-events-runtime-context) MAIN_CLASS=com.minshu.asj.asj02.Asj02RealRun ;;
   *) echo "未知模块: $MODULE" >&2; exit 2 ;;
 esac
 
